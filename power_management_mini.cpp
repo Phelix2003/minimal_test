@@ -237,14 +237,14 @@ void aon_sleep(uint32_t sleep_duration) {
     
     // Get current time and add sleep duration
     struct timespec ts;
-    aon_timer_get_time(&ts);
+    //aon_timer_get_time(&ts);
     ts.tv_sec += sleep_duration;
         
-    printf("Sleeping for %d seconds\n", sleep_duration);
-    uart_default_tx_wait_blocking();
+    //printf("Sleeping for %d seconds\n", sleep_duration);
+    //uart_default_tx_wait_blocking();
     
     // Go to sleep using the same function as the working example
-    sleep_goto_sleep_until(&ts, &sleep_callback);
+    //sleep_goto_sleep_until(&ts, &sleep_callback);
     //aon_timer_enable_alarm(&ts, &sleep_callback, false);
 
 }
@@ -289,9 +289,9 @@ void System_power::deep_sleep(uint32_t time_s){
 
     // turn watchdog off
     sleep_steps=4;
-    watchdog_disable();
+    //watchdog_disable();
     sleep_steps=5;
-    aon_sleep(time_s);
+    //aon_sleep(time_s);
 
     while(!wb_awake){
         printf("Should be sleeping\n");
